@@ -124,6 +124,15 @@ equipmentRouter.get("/mine", verifyToken, async (req, res) => {
   });
 });
 
+/** Admin dashboard: every listing regardless of review status. */
+equipmentRouter.get("/admin/all", verifyToken, verifyAdmin, async (_req, res) => {
+  const docs = await Equipment.find().sort({ createdAt: -1 }).limit(500).lean();
+  const owners = await loadUsersByIds(docs.map((doc) => doc.ownerId));
+  res.json({
+    items: docs.map((doc) => serializeEquipment(doc, owners.get(doc.ownerId))),
+  });
+});
+
 /**
  * Single item. Pending/rejected listings are visible only to their owner and
  * to admins, so a preview link works without leaking unapproved inventory.
