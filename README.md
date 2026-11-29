@@ -31,8 +31,8 @@ Runs on <http://localhost:5000>. Health check: `GET /api/health`.
 | --- | --- | --- |
 | `MONGODB_URI` | yes | Atlas connection string |
 | `BETTER_AUTH_SECRET` | yes | 16+ chars; also signs the JWT |
-| `BETTER_AUTH_URL` | yes | This server's public origin |
-| `CLIENT_URL` | yes | Frontend origin — used for CORS and redirects |
+| `BETTER_AUTH_URL` | yes | Public origin of the Next.js app; the client proxies `/api/auth/*` here, so OAuth redirects and cookies use the app's host |
+| `CLIENT_URL` | yes | Frontend origin — used for CORS, trusted origins, and Stripe redirects |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | no | Google sign-in is skipped if absent |
 | `STRIPE_SECRET_KEY` | no | Checkout returns 503 if absent |
 | `STRIPE_WEBHOOK_SECRET` | no | Required for the webhook to accept events |
@@ -81,6 +81,7 @@ GET    /api/equipment/featured         public — newest approved
 GET    /api/equipment/:id              public (owner/admin can preview pending)
 GET    /api/equipment/:id/availability
 GET    /api/equipment/mine             owner
+GET    /api/equipment/admin/all        admin — every review state
 POST   /api/equipment                  owner
 PATCH  /api/equipment/:id              owner (own) | admin
 DELETE /api/equipment/:id              owner (own) | admin
