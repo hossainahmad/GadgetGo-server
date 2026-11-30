@@ -1,4 +1,5 @@
 import express from "express";
+import mongoose from "mongoose";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { toNodeHandler } from "better-auth/node";
@@ -21,7 +22,15 @@ export const app = express();
 // Render/Vercel sit behind a proxy; without this, rate limits and secure
 // cookies see the wrong scheme.
 app.set("trust proxy", 1);
+app.disable("x-powered-by");
 app.use(requestLogger);
+app.use((_req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  next();
+});
 
 app.use(
   cors({
@@ -42,7 +51,15 @@ app.all("/api/auth/*splat", toNodeHandler(auth));
 app.use(express.json({ limit: "12mb" }));
 
 app.get("/api/health", (_req, res) => {
-  res.json({ ok: true, uptime: process.uptime(), env: env.NODE_ENV });
+  const dbReady = mongoose.connection.readyState === 1;
+  res.status(dbReady ? 200 : 503).json({
+    ok: dbReady,
+    db: ["disconnected", "connected", "connecting", "disconnecting"][
+      mongoose.connection.readyState
+    ] ?? "unknown",
+    uptime: process.uptime(),
+    env: env.NODE_ENV,
+  });
 });
 
 app.use("/api/session", sessionRouter);
