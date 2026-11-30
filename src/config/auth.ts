@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { env, isProd } from "./env";
@@ -62,6 +63,13 @@ export const auth = betterAuth({
   },
 
   advanced: {
+    database: {
+      // The MongoDB adapter defaults to ObjectId `_id`s, but the API treats
+      // user ids as strings everywhere (JWT `sub`, ownerId, customerId).
+      // Vanilla UUID strings keep both layers aligned; legacy ObjectId rows
+      // are still readable through `userFilter()`.
+      generateId: () => randomUUID(),
+    },
     defaultCookieAttributes: {
       httpOnly: true,
       secure: isProd,

@@ -2,7 +2,7 @@ import { Router } from "express";
 import { fromNodeHeaders } from "better-auth/node";
 import { auth } from "../config/auth";
 import { verifyToken } from "../middleware/verifyToken";
-import { usersCollection } from "../models/user.model";
+import { userFilter, usersCollection } from "../models/user.model";
 import { ApiError } from "../utils/ApiError";
 import { AUTH_COOKIE, cookieOptions, signToken } from "../utils/jwt";
 import { serializeUser } from "../utils/serialize";
@@ -23,7 +23,7 @@ sessionRouter.post("/token", async (req, res) => {
     throw ApiError.unauthorized("No active session — please sign in again");
   }
 
-  const user = await usersCollection().findOne({ _id: session.user.id });
+  const user = await usersCollection().findOne(userFilter(session.user.id));
   if (!user) {
     throw ApiError.unauthorized("Account no longer exists");
   }
@@ -34,7 +34,7 @@ sessionRouter.post("/token", async (req, res) => {
 });
 
 sessionRouter.get("/me", verifyToken, async (req, res) => {
-  const user = await usersCollection().findOne({ _id: req.user!.id });
+  const user = await usersCollection().findOne(userFilter(req.user!.id));
   if (!user) {
     throw ApiError.unauthorized("Account no longer exists");
   }

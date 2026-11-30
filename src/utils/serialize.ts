@@ -10,7 +10,7 @@ export interface PublicOwner {
 
 export function serializeUser(user: UserDoc) {
   return {
-    id: user._id,
+    id: String(user._id),
     name: user.name,
     email: user.email,
     image: user.image ?? null,
@@ -24,7 +24,7 @@ export function serializeUser(user: UserDoc) {
 export function serializeOwner(user: UserDoc | null | undefined): PublicOwner | null {
   if (!user) return null;
   return {
-    id: user._id,
+    id: String(user._id),
     name: user.name,
     image: user.image ?? null,
     createdAt: user.createdAt,
@@ -106,13 +106,13 @@ export function serializeReview(doc: any) {
 export async function loadUsersByIds(
   ids: string[],
 ): Promise<Map<string, UserDoc>> {
-  const { usersCollection } = await import("../models/user.model");
+  const { userKey, usersCollection } = await import("../models/user.model");
   const unique = [...new Set(ids.filter(Boolean))];
   if (unique.length === 0) return new Map();
   const users = await usersCollection()
-    .find({ _id: { $in: unique } })
+    .find({ _id: { $in: unique.map(userKey) } })
     .toArray();
-  return new Map(users.map((user) => [user._id, user]));
+  return new Map(users.map((user) => [String(user._id), user]));
 }
 
 export function objectId(value: Types.ObjectId | string): string {

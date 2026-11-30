@@ -15,7 +15,7 @@ export interface JwtClaims {
 
 export function signToken(user: UserDoc): string {
   const claims: JwtClaims = {
-    sub: user._id,
+    sub: String(user._id),
     email: user.email,
     name: user.name,
     role: user.role ?? "customer",

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { optionalAuth } from "../middleware/optionalAuth";
 import { verifyAdmin, verifyToken } from "../middleware/verifyToken";
 import { Equipment } from "../models/equipment.model";
-import { usersCollection } from "../models/user.model";
+import { userFilter, usersCollection } from "../models/user.model";
 import { ApiError } from "../utils/ApiError";
 import { parseDate, reservedQuantity } from "../utils/availability";
 import { loadUsersByIds, serializeEquipment } from "../utils/serialize";
@@ -118,7 +118,7 @@ equipmentRouter.get("/mine", verifyToken, async (req, res) => {
   const docs = await Equipment.find({ ownerId: req.user!.id })
     .sort({ createdAt: -1 })
     .lean();
-  const owner = await usersCollection().findOne({ _id: req.user!.id });
+  const owner = await usersCollection().findOne(userFilter(req.user!.id));
   res.json({
     items: docs.map((doc) => serializeEquipment(doc, owner)),
   });
@@ -149,7 +149,7 @@ equipmentRouter.get("/:id", optionalAuth, async (req, res) => {
     throw ApiError.notFound("Equipment not found");
   }
 
-  const owner = await usersCollection().findOne({ _id: doc.ownerId });
+  const owner = await usersCollection().findOne(userFilter(doc.ownerId));
 
   // Live availability for the default next-30-day window is computed on demand
   // by the booking quote endpoint; here we expose the total stock only.
@@ -172,7 +172,7 @@ equipmentRouter.post("/", verifyToken, async (req, res) => {
     status: "pending",
   });
 
-  const owner = await usersCollection().findOne({ _id: req.user!.id });
+  const owner = await usersCollection().findOne(userFilter(req.user!.id));
   res.status(201).json({ item: serializeEquipment(equipment.toObject(), owner) });
 });
 
@@ -195,7 +195,7 @@ equipmentRouter.patch("/:id", verifyToken, async (req, res) => {
   }
 
   await equipment.save();
-  const owner = await usersCollection().findOne({ _id: equipment.ownerId });
+  const owner = await usersCollection().findOne(userFilter(equipment.ownerId));
   res.json({ item: serializeEquipment(equipment.toObject(), owner) });
 });
 
@@ -230,7 +230,7 @@ equipmentRouter.patch("/:id/status", verifyToken, verifyAdmin, async (req, res) 
   );
 
   if (!equipment) throw ApiError.notFound("Equipment not found");
-  const owner = await usersCollection().findOne({ _id: equipment.ownerId });
+  const owner = await usersCollection().findOne(userFilter(equipment.ownerId));
   res.json({ item: serializeEquipment(equipment.toObject(), owner) });
 });
 
