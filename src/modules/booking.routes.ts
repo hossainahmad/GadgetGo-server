@@ -6,7 +6,7 @@ import { CURRENCY } from "../constants";
 import { verifyAdmin, verifyOwner, verifyRenter, verifyToken } from "../middleware/verifyToken";
 import { Booking } from "../models/booking.model";
 import { Equipment } from "../models/equipment.model";
-import { usersCollection } from "../models/user.model";
+import { userFilter, usersCollection } from "../models/user.model";
 import { ApiError } from "../utils/ApiError";
 import { assertAvailability, parseDate, reservedQuantity } from "../utils/availability";
 import { calculateQuote } from "../utils/pricing";
@@ -103,6 +103,10 @@ bookingRouter.post("/checkout", verifyToken, verifyRenter, async (req, res) => {
     quantity: body.quantity,
   });
 
+  // Fail before writing anything if Stripe is not configured, otherwise an
+  // unpayable booking would be left behind.
+  const stripe = getStripe();
+
   const booking = await Booking.create({
     customerId: req.user!.id,
     ownerId: equipment.ownerId,
@@ -124,8 +128,6 @@ bookingRouter.post("/checkout", verifyToken, verifyRenter, async (req, res) => {
     paymentStatus: "unpaid",
     bookingStatus: "pending",
   });
-
-  const stripe = getStripe();
 
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
@@ -174,7 +176,7 @@ bookingRouter.get("/owner", verifyToken, verifyOwner, async (req, res) => {
     .sort({ createdAt: -1 })
     .lean();
   const customers = await loadUsersByIds(docs.map((doc) => doc.customerId));
-  const owner = await usersCollection().findOne({ _id: req.user!.id });
+  const owner = await usersCollection().findOne(userFilter(req.user!.id));
   res.json({
     items: docs.map((doc) =>
       serializeBooking(doc, customers.get(doc.customerId), owner),
