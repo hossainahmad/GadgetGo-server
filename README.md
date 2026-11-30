@@ -51,6 +51,7 @@ Runs on <http://localhost:5000>. Health check: `GET /api/health`.
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run seed:admin` | Create/promote admin, seed reviews |
 | `npm run seed:demo` | Create/promote demo owner, seed eight approved listings |
+| `npm run smoke` | End-to-end check against a running API (uses `SMOKE_BASE_URL`, defaults to `BETTER_AUTH_URL`) |
 
 ## Auth model
 
@@ -117,6 +118,7 @@ DELETE /api/users/:id                  admin
 GET    /api/analytics/admin            admin
 GET    /api/analytics/owner            owner
 GET    /api/reviews/featured           public
+POST   /api/reviews                    signed-in — one testimonial per account
 POST   /api/uploads                    authenticated — proxies imgbb
 ```
 
@@ -152,8 +154,20 @@ browser usually lands before the webhook fires. Both paths upsert on the unique
 USD (`CURRENCY` in `src/constants.ts`). Changing the display currency without
 changing the Stripe currency will produce a mismatch at checkout.
 
+## Demo data
+
+```bash
+npm run seed:admin   # admin@gadgetgo.dev / Admin123 + featured testimonials
+npm run seed:demo    # owner@gadgetgo.dev  / Owner123 + eight approved listings
+```
+
+Both scripts are idempotent. Override the credentials with `ADMIN_EMAIL` /
+`ADMIN_PASSWORD` and `OWNER_EMAIL` / `OWNER_PASSWORD` before running them. The
+client registers customers normally, so no customer seed is needed.
+
 ## Deployment
 
 Render / Railway / Fly, with MongoDB Atlas. Set `NODE_ENV=production` so cookies
 switch to `SameSite=None; Secure` — without that, the Vercel frontend loses the
-session on every cross-site request.
+session on every cross-site request. After deploying, verify the whole chain
+with `SMOKE_BASE_URL=https://your-app.vercel.app npm run smoke`.
