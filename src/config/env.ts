@@ -24,6 +24,8 @@ const schema = z.object({
 
   ADMIN_EMAIL: z.string().email().optional(),
   ADMIN_PASSWORD: z.string().optional(),
+  OWNER_EMAIL: z.string().email().optional(),
+  OWNER_PASSWORD: z.string().optional(),
 });
 
 const parsed = schema.safeParse(process.env);

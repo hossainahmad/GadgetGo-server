@@ -20,6 +20,7 @@ Express 5 + TypeScript API for the GadgetGo equipment rental marketplace.
 npm install
 cp .env.example .env         # then fill in the values
 npm run seed:admin           # creates the admin account + featured reviews
+npm run seed:demo            # optional: demo owner + approved catalogue
 npm run dev
 ```
 
@@ -38,6 +39,7 @@ Runs on <http://localhost:5000>. Health check: `GET /api/health`.
 | `STRIPE_WEBHOOK_SECRET` | no | Required for the webhook to accept events |
 | `IMGBB_API_KEY` | no | Image uploads return 503 if absent |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | no | Used only by `npm run seed:admin` |
+| `OWNER_EMAIL` / `OWNER_PASSWORD` | no | Used only by `npm run seed:demo` |
 
 ## Scripts
 
@@ -48,6 +50,7 @@ Runs on <http://localhost:5000>. Health check: `GET /api/health`.
 | `npm run start` | Run the built server |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run seed:admin` | Create/promote admin, seed reviews |
+| `npm run seed:demo` | Create/promote demo owner, seed eight approved listings |
 
 ## Auth model
 
@@ -58,6 +61,9 @@ Runs on <http://localhost:5000>. Health check: `GET /api/health`.
 3. `POST /api/session/token` exchanges the BetterAuth session for a JWT and sets
    it as the `gg_token` httpOnly cookie.
 4. Protected routes run through `verifyToken`, then a role guard.
+5. `advanced.database.generateId` makes BetterAuth store UUID strings, so the
+   user id in the JWT `sub`, `ownerId` and `customerId` stay plain strings.
+   `userFilter()` in `models/user.model.ts` still resolves legacy ObjectId rows.
 
 Middleware in `src/middleware/verifyToken.ts`:
 

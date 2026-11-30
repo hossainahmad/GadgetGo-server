@@ -10,7 +10,8 @@
     "build": "tsup",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "seed:admin": "tsx src/seed/admin.seed.ts"
+    "seed:admin": "tsx src/seed/admin.seed.ts",
+    "seed:demo": "tsx src/seed/demo.seed.ts"
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.7.29",
