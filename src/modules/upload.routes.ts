@@ -32,10 +32,23 @@ uploadRouter.post("/", verifyToken, async (req, res) => {
   const form = new FormData();
   form.append("image", base64);
 
-  const response = await fetch(
-    `https://api.imgbb.com/1/upload?key=${env.IMGBB_API_KEY}`,
-    { method: "POST", body: form },
-  );
+  let response: Response;
+  try {
+    response = await fetch(
+      `https://api.imgbb.com/1/upload?key=${env.IMGBB_API_KEY}`,
+      {
+        method: "POST",
+        body: form,
+        // Without a deadline a slow image host would hold the request open.
+        signal: AbortSignal.timeout(15_000),
+      },
+    );
+  } catch (error) {
+    if (error instanceof Error && error.name === "TimeoutError") {
+      throw new ApiError(504, "The image host took too long to respond");
+    }
+    throw new ApiError(502, "Could not reach the image host");
+  }
 
   const payload = (await response.json().catch(() => null)) as
     | {
