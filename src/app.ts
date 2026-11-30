@@ -5,6 +5,7 @@ import { toNodeHandler } from "better-auth/node";
 import { auth } from "./config/auth";
 import { env } from "./config/env";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler";
+import { requestLogger } from "./middleware/requestLogger";
 import { analyticsRouter } from "./modules/analytics.routes";
 import { bookingRouter } from "./modules/booking.routes";
 import { equipmentRouter } from "./modules/equipment.routes";
@@ -20,6 +21,7 @@ export const app = express();
 // Render/Vercel sit behind a proxy; without this, rate limits and secure
 // cookies see the wrong scheme.
 app.set("trust proxy", 1);
+app.use(requestLogger);
 
 app.use(
   cors({
