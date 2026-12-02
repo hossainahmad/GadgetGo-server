@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { isValidObjectId } from "mongoose";
 import { z } from "zod";
 import { getStripe } from "../config/stripe";
 import { env } from "../config/env";
@@ -6,6 +7,7 @@ import { CURRENCY } from "../constants";
 import { verifyAdmin, verifyOwner, verifyRenter, verifyToken } from "../middleware/verifyToken";
 import { Booking } from "../models/booking.model";
 import { Equipment } from "../models/equipment.model";
+import { Payment } from "../models/payment.model";
 import { userFilter, usersCollection } from "../models/user.model";
 import { ApiError } from "../utils/ApiError";
 import { assertAvailability, parseDate, reservedQuantity } from "../utils/availability";
@@ -193,6 +195,54 @@ bookingRouter.get("/", verifyToken, verifyAdmin, async (_req, res) => {
     items: docs.map((doc) =>
       serializeBooking(doc, users.get(doc.customerId), users.get(doc.ownerId)),
     ),
+  });
+});
+
+/**
+ * Single booking, used by the printable invoice. Visible to the customer who
+ * booked it, the equipment owner, and admins.
+ */
+bookingRouter.get("/:id", verifyToken, async (req, res) => {
+  const { id } = req.params;
+  if (!isValidObjectId(id)) throw ApiError.notFound("Booking not found");
+
+  const booking = await Booking.findById(id);
+  if (!booking) throw ApiError.notFound("Booking not found");
+
+  const isCustomer = booking.customerId === req.user!.id;
+  const isOwner = booking.ownerId === req.user!.id;
+  if (!isCustomer && !isOwner && req.user!.role !== "admin") {
+    throw ApiError.forbidden();
+  }
+
+  const users = await loadUsersByIds([booking.customerId, booking.ownerId]);
+  const customer = users.get(booking.customerId);
+  const payment = await Payment.findOne({ bookingId: booking._id }).lean();
+
+  res.json({
+    item: serializeBooking(
+      booking.toObject(),
+      customer,
+      users.get(booking.ownerId),
+    ),
+    customer: customer
+      ? {
+          name: customer.name,
+          email: customer.email,
+          phone: customer.phone ?? null,
+          address: customer.address ?? null,
+        }
+      : null,
+    payment: payment
+      ? {
+          id: String(payment._id),
+          amount: payment.amount,
+          currency: payment.currency,
+          status: payment.status,
+          reference: payment.stripePaymentIntentId || payment.stripeSessionId,
+          paidAt: payment.status === "paid" ? payment.createdAt : null,
+        }
+      : null,
   });
 });
 
