@@ -12,7 +12,12 @@ import { serializeUser } from "../utils/serialize";
 export const userRouter = Router();
 
 const updateProfileSchema = z.object({
-  name: z.string().trim().min(2, "Name must be at least 2 characters").max(80).optional(),
+  name: z
+    .string()
+    .trim()
+    .min(2, "Name must be at least 2 characters")
+    .max(80)
+    .optional(),
   phone: z.string().trim().max(30).optional(),
   address: z.string().trim().max(300).optional(),
   image: z.string().url("Photo must be a valid image URL").optional(),
@@ -43,7 +48,7 @@ userRouter.patch("/me", verifyToken, async (req, res) => {
   res.json({ user: serializeUser(updated) });
 });
 
-/** Admin — every registered user, newest first. */
+/** Admin — every registered user, newest firsst. */
 userRouter.get("/", verifyToken, verifyAdmin, async (_req, res) => {
   const users = await usersCollection()
     .find({})
