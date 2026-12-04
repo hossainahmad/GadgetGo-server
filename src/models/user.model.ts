@@ -1,6 +1,6 @@
 import { ObjectId } from "mongodb";
-import { mongoDb } from "../config/db";
-import type { Role } from "../constants";
+import { mongoDb } from "../config/db.js";
+import type { Role } from "../constants.js";
 
 /**
  * BetterAuth owns this collection. With `advanced.database.generateId` set it

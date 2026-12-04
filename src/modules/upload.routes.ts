@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { z } from "zod";
-import { env } from "../config/env";
-import { verifyToken } from "../middleware/verifyToken";
-import { ApiError } from "../utils/ApiError";
+import { env } from "../config/env.js";
+import { verifyToken } from "../middleware/verifyToken.js";
+import { ApiError } from "../utils/ApiError.js";
 
 export const uploadRouter = Router();
 

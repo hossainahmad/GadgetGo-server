@@ -1,8 +1,8 @@
-import { auth } from "../config/auth";
-import { connectDatabase, disconnectDatabase } from "../config/db";
-import { env } from "../config/env";
-import { Equipment } from "../models/equipment.model";
-import { usersCollection } from "../models/user.model";
+import { auth } from "../config/auth.js";
+import { connectDatabase, disconnectDatabase } from "../config/db.js";
+import { env } from "../config/env.js";
+import { Equipment } from "../models/equipment.model.js";
+import { usersCollection } from "../models/user.model.js";
 
 /**
  * Demo catalogue for a fresh deployment. Idempotent: listings whose slug

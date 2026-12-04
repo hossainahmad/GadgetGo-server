@@ -1,8 +1,8 @@
 import jwt, { type SignOptions } from "jsonwebtoken";
 import type { Request } from "express";
-import { env } from "../config/env";
-import type { Role } from "../constants";
-import type { UserDoc } from "../models/user.model";
+import { env } from "../config/env.js";
+import type { Role } from "../constants.js";
+import type { UserDoc } from "../models/user.model.js";
 
 export const AUTH_COOKIE = "gg_token";
 

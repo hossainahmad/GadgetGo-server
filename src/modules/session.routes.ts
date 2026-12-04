@@ -1,11 +1,11 @@
 import { Router } from "express";
 import { fromNodeHeaders } from "better-auth/node";
-import { auth } from "../config/auth";
-import { verifyToken } from "../middleware/verifyToken";
-import { userFilter, usersCollection } from "../models/user.model";
-import { ApiError } from "../utils/ApiError";
-import { AUTH_COOKIE, cookieOptions, signToken } from "../utils/jwt";
-import { serializeUser } from "../utils/serialize";
+import { auth } from "../config/auth.js";
+import { verifyToken } from "../middleware/verifyToken.js";
+import { userFilter, usersCollection } from "../models/user.model.js";
+import { ApiError } from "../utils/ApiError.js";
+import { AUTH_COOKIE, cookieOptions, signToken } from "../utils/jwt.js";
+import { serializeUser } from "../utils/serialize.js";
 
 export const sessionRouter = Router();
 

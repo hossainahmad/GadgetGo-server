@@ -1,21 +1,22 @@
+import type {} from "./types/express.js";
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { toNodeHandler } from "better-auth/node";
-import { auth } from "./config/auth";
-import { env } from "./config/env";
-import { errorHandler, notFoundHandler } from "./middleware/errorHandler";
-import { requestLogger } from "./middleware/requestLogger";
-import { analyticsRouter } from "./modules/analytics.routes";
-import { bookingRouter } from "./modules/booking.routes";
-import { equipmentRouter } from "./modules/equipment.routes";
-import { favoriteRouter } from "./modules/favorite.routes";
-import { paymentRouter } from "./modules/payment.routes";
-import { reviewRouter } from "./modules/review.routes";
-import { sessionRouter } from "./modules/session.routes";
-import { uploadRouter } from "./modules/upload.routes";
-import { userRouter } from "./modules/user.routes";
+import { auth } from "./config/auth.js";
+import { env } from "./config/env.js";
+import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
+import { requestLogger } from "./middleware/requestLogger.js";
+import { analyticsRouter } from "./modules/analytics.routes.js";
+import { bookingRouter } from "./modules/booking.routes.js";
+import { equipmentRouter } from "./modules/equipment.routes.js";
+import { favoriteRouter } from "./modules/favorite.routes.js";
+import { paymentRouter } from "./modules/payment.routes.js";
+import { reviewRouter } from "./modules/review.routes.js";
+import { sessionRouter } from "./modules/session.routes.js";
+import { uploadRouter } from "./modules/upload.routes.js";
+import { userRouter } from "./modules/user.routes.js";
 
 export const app = express();
 

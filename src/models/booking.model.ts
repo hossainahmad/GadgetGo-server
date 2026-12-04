@@ -6,7 +6,7 @@ import {
   type BookingStatus,
   type PaymentStatus,
   type RentalType,
-} from "../constants";
+} from "../constants.js";
 
 const bookingSchema = new Schema(
   {

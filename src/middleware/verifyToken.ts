@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
-import type { Role } from "../constants";
-import { ApiError } from "../utils/ApiError";
-import { readToken, verifyJwt } from "../utils/jwt";
+import type { Role } from "../constants.js";
+import { ApiError } from "../utils/ApiError.js";
+import { readToken, verifyJwt } from "../utils/jwt.js";
 
 /**
  * Challenge 2 — every protected route passes through here first.

@@ -1,13 +1,13 @@
 import { Router } from "express";
 import { z } from "zod";
-import { ROLES } from "../constants";
-import { verifyAdmin, verifyToken } from "../middleware/verifyToken";
-import { Booking } from "../models/booking.model";
-import { Equipment } from "../models/equipment.model";
-import { Favorite } from "../models/favorite.model";
-import { userFilter, usersCollection } from "../models/user.model";
-import { ApiError } from "../utils/ApiError";
-import { serializeUser } from "../utils/serialize";
+import { ROLES } from "../constants.js";
+import { verifyAdmin, verifyToken } from "../middleware/verifyToken.js";
+import { Booking } from "../models/booking.model.js";
+import { Equipment } from "../models/equipment.model.js";
+import { Favorite } from "../models/favorite.model.js";
+import { userFilter, usersCollection } from "../models/user.model.js";
+import { ApiError } from "../utils/ApiError.js";
+import { serializeUser } from "../utils/serialize.js";
 
 export const userRouter = Router();
 

@@ -1,13 +1,13 @@
 import { Router } from "express";
 import type Stripe from "stripe";
-import { getStripe } from "../config/stripe";
-import { env } from "../config/env";
-import { verifyToken } from "../middleware/verifyToken";
-import { Booking } from "../models/booking.model";
-import { Payment } from "../models/payment.model";
-import { ApiError } from "../utils/ApiError";
-import { serializeBooking } from "../utils/serialize";
-import { loadUsersByIds } from "../utils/serialize";
+import { getStripe } from "../config/stripe.js";
+import { env } from "../config/env.js";
+import { verifyToken } from "../middleware/verifyToken.js";
+import { Booking } from "../models/booking.model.js";
+import { Payment } from "../models/payment.model.js";
+import { ApiError } from "../utils/ApiError.js";
+import { serializeBooking } from "../utils/serialize.js";
+import { loadUsersByIds } from "../utils/serialize.js";
 
 export const paymentRouter = Router();
 

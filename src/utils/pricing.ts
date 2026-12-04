@@ -1,6 +1,6 @@
-import type { RentalType } from "../constants";
-import { RENTAL_UNIT_DAYS, SERVICE_FEE_RATE } from "../constants";
-import { ApiError } from "./ApiError";
+import type { RentalType } from "../constants.js";
+import { RENTAL_UNIT_DAYS, SERVICE_FEE_RATE } from "../constants.js";
+import { ApiError } from "./ApiError.js";
 
 const MS_PER_DAY = 86_400_000;
 

@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { verifyAdmin, verifyOwner, verifyToken } from "../middleware/verifyToken";
-import { Booking } from "../models/booking.model";
-import { Equipment } from "../models/equipment.model";
-import { Payment } from "../models/payment.model";
-import { usersCollection } from "../models/user.model";
+import { verifyAdmin, verifyOwner, verifyToken } from "../middleware/verifyToken.js";
+import { Booking } from "../models/booking.model.js";
+import { Equipment } from "../models/equipment.model.js";
+import { Payment } from "../models/payment.model.js";
+import { usersCollection } from "../models/user.model.js";
 
 export const analyticsRouter = Router();
 

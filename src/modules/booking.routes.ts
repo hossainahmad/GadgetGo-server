@@ -1,18 +1,18 @@
 import { Router } from "express";
 import { isValidObjectId } from "mongoose";
 import { z } from "zod";
-import { getStripe } from "../config/stripe";
-import { env } from "../config/env";
-import { CURRENCY } from "../constants";
-import { verifyAdmin, verifyOwner, verifyRenter, verifyToken } from "../middleware/verifyToken";
-import { Booking } from "../models/booking.model";
-import { Equipment } from "../models/equipment.model";
-import { Payment } from "../models/payment.model";
-import { userFilter, usersCollection } from "../models/user.model";
-import { ApiError } from "../utils/ApiError";
-import { assertAvailability, parseDate, reservedQuantity } from "../utils/availability";
-import { calculateQuote } from "../utils/pricing";
-import { loadUsersByIds, serializeBooking } from "../utils/serialize";
+import { getStripe } from "../config/stripe.js";
+import { env } from "../config/env.js";
+import { CURRENCY } from "../constants.js";
+import { verifyAdmin, verifyOwner, verifyRenter, verifyToken } from "../middleware/verifyToken.js";
+import { Booking } from "../models/booking.model.js";
+import { Equipment } from "../models/equipment.model.js";
+import { Payment } from "../models/payment.model.js";
+import { userFilter, usersCollection } from "../models/user.model.js";
+import { ApiError } from "../utils/ApiError.js";
+import { assertAvailability, parseDate, reservedQuantity } from "../utils/availability.js";
+import { calculateQuote } from "../utils/pricing.js";
+import { loadUsersByIds, serializeBooking } from "../utils/serialize.js";
 
 export const bookingRouter = Router();
 

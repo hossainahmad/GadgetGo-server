@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import { readToken, verifyJwt } from "../utils/jwt";
+import { readToken, verifyJwt } from "../utils/jwt.js";
 
 /**
  * Attaches `req.user` when a valid token is present but never rejects.

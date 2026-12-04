@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import { MongoClient } from "mongodb";
-import { env } from "./env";
+import { env } from "./env.js";
 
 /**
  * BetterAuth's MongoDB adapter needs a native driver handle, while the domain

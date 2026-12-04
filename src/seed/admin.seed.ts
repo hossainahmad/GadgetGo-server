@@ -1,8 +1,8 @@
-import { auth } from "../config/auth";
-import { connectDatabase, disconnectDatabase } from "../config/db";
-import { env } from "../config/env";
-import { Review } from "../models/review.model";
-import { usersCollection } from "../models/user.model";
+import { auth } from "../config/auth.js";
+import { connectDatabase, disconnectDatabase } from "../config/db.js";
+import { env } from "../config/env.js";
+import { Review } from "../models/review.model.js";
+import { usersCollection } from "../models/user.model.js";
 
 const REVIEWS = [
   {

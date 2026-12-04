@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { verifyCustomer, verifyToken } from "../middleware/verifyToken";
-import { Equipment } from "../models/equipment.model";
-import { Favorite } from "../models/favorite.model";
-import { ApiError } from "../utils/ApiError";
-import { serializeEquipment } from "../utils/serialize";
+import { verifyCustomer, verifyToken } from "../middleware/verifyToken.js";
+import { Equipment } from "../models/equipment.model.js";
+import { Favorite } from "../models/favorite.model.js";
+import { ApiError } from "../utils/ApiError.js";
+import { serializeEquipment } from "../utils/serialize.js";
 
 export const favoriteRouter = Router();
 

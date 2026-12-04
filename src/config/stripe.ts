@@ -1,6 +1,6 @@
 import Stripe from "stripe";
-import { env } from "./env";
-import { ApiError } from "../utils/ApiError";
+import { env } from "./env.js";
+import { ApiError } from "../utils/ApiError.js";
 
 let client: Stripe | null = null;
 

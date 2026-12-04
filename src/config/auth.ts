@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
-import { env, isProd } from "./env";
-import { mongoDb } from "./db";
+import { env, isProd } from "./env.js";
+import { mongoDb } from "./db.js";
 
 const google =
   env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET

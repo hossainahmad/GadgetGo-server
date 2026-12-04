@@ -1,5 +1,5 @@
 import type { Types } from "mongoose";
-import type { UserDoc } from "../models/user.model";
+import type { UserDoc } from "../models/user.model.js";
 
 export interface PublicOwner {
   id: string;
@@ -106,7 +106,7 @@ export function serializeReview(doc: any) {
 export async function loadUsersByIds(
   ids: string[],
 ): Promise<Map<string, UserDoc>> {
-  const { userKey, usersCollection } = await import("../models/user.model");
+  const { userKey, usersCollection } = await import("../models/user.model.js");
   const unique = [...new Set(ids.filter(Boolean))];
   if (unique.length === 0) return new Map();
   const users = await usersCollection()

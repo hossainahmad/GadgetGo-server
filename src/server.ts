@@ -1,6 +1,7 @@
-import { app } from "./app";
-import { connectDatabase, disconnectDatabase } from "./config/db";
-import { env } from "./config/env";
+import type {} from "./types/express.js";
+import { app } from "./app.js";
+import { connectDatabase, disconnectDatabase } from "./config/db.js";
+import { env } from "./config/env.js";
 
 async function bootstrap() {
   await connectDatabase();

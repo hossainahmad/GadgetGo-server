@@ -1,5 +1,5 @@
 import { Schema, model, type Types } from "mongoose";
-import { PAYMENT_STATUSES, type PaymentStatus } from "../constants";
+import { PAYMENT_STATUSES, type PaymentStatus } from "../constants.js";
 
 const paymentSchema = new Schema(
   {

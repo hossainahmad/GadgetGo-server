@@ -1,9 +1,9 @@
 import { Router } from "express";
 import { z } from "zod";
-import { verifyToken } from "../middleware/verifyToken";
-import { Review } from "../models/review.model";
-import { ApiError } from "../utils/ApiError";
-import { serializeReview } from "../utils/serialize";
+import { verifyToken } from "../middleware/verifyToken.js";
+import { Review } from "../models/review.model.js";
+import { ApiError } from "../utils/ApiError.js";
+import { serializeReview } from "../utils/serialize.js";
 
 export const reviewRouter = Router();
 

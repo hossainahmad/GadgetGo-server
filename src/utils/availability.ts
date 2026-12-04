@@ -1,7 +1,7 @@
 import { Types } from "mongoose";
-import { HOLDING_BOOKING_STATUSES } from "../constants";
-import { Booking } from "../models/booking.model";
-import { ApiError } from "./ApiError";
+import { HOLDING_BOOKING_STATUSES } from "../constants.js";
+import { Booking } from "../models/booking.model.js";
+import { ApiError } from "./ApiError.js";
 
 /**
  * Quantity already committed to overlapping date ranges.

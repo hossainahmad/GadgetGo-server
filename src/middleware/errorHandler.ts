@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
-import { ApiError } from "../utils/ApiError";
-import { isProd } from "../config/env";
+import { ApiError } from "../utils/ApiError.js";
+import { isProd } from "../config/env.js";
 
 export function notFoundHandler(req: Request, res: Response) {
   res.status(404).json({

@@ -1,5 +1,5 @@
 import { Schema, model, type Types } from "mongoose";
-import { CATEGORIES, EQUIPMENT_STATUSES, RENTAL_TYPES } from "../constants";
+import { CATEGORIES, EQUIPMENT_STATUSES, RENTAL_TYPES } from "../constants.js";
 
 const equipmentSchema = new Schema(
   {

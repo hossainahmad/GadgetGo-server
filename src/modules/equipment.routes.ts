@@ -1,14 +1,14 @@
 import { Router } from "express";
 import { z } from "zod";
-import { optionalAuth } from "../middleware/optionalAuth";
-import { verifyAdmin, verifyToken } from "../middleware/verifyToken";
-import { Equipment } from "../models/equipment.model";
-import { userFilter, usersCollection } from "../models/user.model";
-import { ApiError } from "../utils/ApiError";
-import { parseDate, reservedQuantity } from "../utils/availability";
-import { loadUsersByIds, serializeEquipment } from "../utils/serialize";
-import { uniqueSlug } from "../utils/slug";
-import { CATEGORIES, RENTAL_TYPES } from "../constants";
+import { optionalAuth } from "../middleware/optionalAuth.js";
+import { verifyAdmin, verifyToken } from "../middleware/verifyToken.js";
+import { Equipment } from "../models/equipment.model.js";
+import { userFilter, usersCollection } from "../models/user.model.js";
+import { ApiError } from "../utils/ApiError.js";
+import { parseDate, reservedQuantity } from "../utils/availability.js";
+import { loadUsersByIds, serializeEquipment } from "../utils/serialize.js";
+import { uniqueSlug } from "../utils/slug.js";
+import { CATEGORIES, RENTAL_TYPES } from "../constants.js";
 
 export const equipmentRouter = Router();
 
