@@ -167,7 +167,12 @@ client registers customers normally, so no customer seed is needed.
 
 ## Deployment
 
-Render / Railway / Fly, with MongoDB Atlas. Set `NODE_ENV=production` so cookies
-switch to `SameSite=None; Secure` — without that, the Vercel frontend loses the
-session on every cross-site request. After deploying, verify the whole chain
-with `SMOKE_BASE_URL=https://your-app.vercel.app npm run smoke`.
+The API can run on Render, Railway, Fly, or Vercel with MongoDB Atlas. On
+serverless hosts, the API connects to MongoDB on demand and reuses the
+connection within a warm instance. Configure Atlas Network Access for the
+backend host's outbound IPs; avoid `0.0.0.0/0` in production.
+
+Set `NODE_ENV=production` so cookies switch to `SameSite=None; Secure` —
+without that, the Vercel frontend loses the session on every cross-site request.
+After deploying, verify the whole chain with
+`SMOKE_BASE_URL=https://your-app.vercel.app npm run smoke`.

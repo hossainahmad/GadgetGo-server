@@ -5,6 +5,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./config/auth.js";
+import { connectDatabase } from "./config/db.js";
 import { env } from "./config/env.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 import { requestLogger } from "./middleware/requestLogger.js";
@@ -45,6 +46,10 @@ app.use(
 );
 
 app.use(cookieParser());
+app.use(async (_req, _res, next) => {
+  await connectDatabase();
+  next();
+});
 
 /**
  * Order matters. Stripe signs the raw request body, so it must be captured

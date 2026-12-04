@@ -10,13 +10,27 @@ import { env } from "./env.js";
 export const mongoClient = new MongoClient(env.MONGODB_URI);
 export const mongoDb = mongoClient.db(env.MONGODB_DB);
 
-export async function connectDatabase(): Promise<void> {
-  await mongoClient.connect();
-  await mongoose.connect(env.MONGODB_URI, { dbName: env.MONGODB_DB });
-  console.log(`[db] connected to ${mongoDb.databaseName}`);
+let connectionPromise: Promise<void> | undefined;
+
+export function connectDatabase(): Promise<void> {
+  if (mongoose.connection.readyState === 1) return Promise.resolve();
+
+  if (!connectionPromise) {
+    connectionPromise = (async () => {
+      await mongoClient.connect();
+      await mongoose.connect(env.MONGODB_URI, { dbName: env.MONGODB_DB });
+      console.log(`[db] connected to ${mongoDb.databaseName}`);
+    })().catch((error: unknown) => {
+      connectionPromise = undefined;
+      throw error;
+    });
+  }
+
+  return connectionPromise;
 }
 
 export async function disconnectDatabase(): Promise<void> {
   await mongoose.disconnect();
   await mongoClient.close();
+  connectionPromise = undefined;
 }
