@@ -28,7 +28,10 @@ app.use((_req, res, next) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "DENY");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  res.setHeader(
+    "Permissions-Policy",
+    "camera=(), microphone=(), geolocation=()",
+  );
   next();
 });
 
@@ -54,9 +57,10 @@ app.get("/api/health", (_req, res) => {
   const dbReady = mongoose.connection.readyState === 1;
   res.status(dbReady ? 200 : 503).json({
     ok: dbReady,
-    db: ["disconnected", "connected", "connecting", "disconnecting"][
-      mongoose.connection.readyState
-    ] ?? "unknown",
+    db:
+      ["disconnected", "connected", "connecting", "disconnecting"][
+        mongoose.connection.readyState
+      ] ?? "unknown",
     uptime: process.uptime(),
     env: env.NODE_ENV,
   });
@@ -74,3 +78,4 @@ app.use("/api/reviews", reviewRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
+export default app;
